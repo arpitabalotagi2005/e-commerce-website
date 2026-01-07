@@ -1,0 +1,286 @@
+/* 1. Global Reset & Variables */
+:root {
+    --primary-color: #ff7d1a;
+    --primary-hover: #ffab6a;
+    --dark-blue: #1d2026;
+    --gray-text: #69707d;
+    --light-gray-bg: #f6f8fd;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kumbh Sans', sans-serif;
+}
+
+body {
+    max-width: 1440px;
+    margin: 0 auto; /* Centers the website */
+}
+
+/* 2. Navbar Styling */
+.navbar {
+    border-bottom: 1px solid #e4e9f2;
+    padding: 0 2rem;
+    height: 90px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-right: 4rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--gray-text);
+    margin-right: 2rem;
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--dark-blue);
+}
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.avatar {
+    width: 50px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.avatar:hover {
+    border-color: var(--primary-color);
+}
+
+.cart-container {
+    position: relative;
+    cursor: pointer;
+}
+
+.cart-count {
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 10px;
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    display: none; /* Hidden if 0 */
+}
+
+/* 3. Main Layout */
+.product-container {
+    display: flex;
+    padding: 5rem;
+    gap: 5rem;
+    align-items: center;
+}
+
+/* 4. Gallery Section */
+.gallery {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.main-image-container img {
+    width: 100%;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.thumbnails {
+    display: flex;
+    justify-content: space-between;
+}
+
+.thumb {
+    width: 22%;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.thumb:hover {
+    opacity: 0.6;
+}
+
+.thumb.active {
+    border: 3px solid var(--primary-color);
+    opacity: 0.5;
+}
+
+/* 5. Product Details Section */
+.content {
+    flex: 1;
+}
+
+.company-name {
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.product-title {
+    font-size: 2.8rem;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: var(--dark-blue);
+}
+
+.product-description {
+    color: var(--gray-text);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.price-box {
+    margin-bottom: 2rem;
+}
+
+.current-price {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.price {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.discount {
+    background-color: #ff7d1a20;
+    color: var(--primary-color);
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 5px;
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: #b6bcc8;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* 6. Action Buttons */
+.actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.counter {
+    background-color: var(--light-gray-bg);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    border-radius: 10px;
+    width: 150px;
+}
+
+.counter button {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.counter span {
+    font-weight: 700;
+}
+
+.add-to-cart {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    width: 100%;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 20px 20px -10px #ff7d1a80;
+    transition: 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: var(--primary-hover);
+}
+
+/* 7. Toast Notification */
+#toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: var(--dark-blue);
+    color: #fff;
+    text-align: center;
+    border-radius: 5px;
+    padding: 16px;
+    position: fixed;
+    z-index: 1;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+}
+
+#toast.show {
+    visibility: visible;
+    animation: fadein 0.5s, fadeout 0.5s 2.5s;
+}
+
+@keyframes fadein {
+    from {bottom: 0; opacity: 0;}
+    to {bottom: 30px; opacity: 1;}
+}
+
+@keyframes fadeout {
+    from {bottom: 30px; opacity: 1;}
+    to {bottom: 0; opacity: 0;}
+}
+
+/* 8. Mobile Responsiveness */
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* Simplified nav for mobile */
+    
+    .product-container {
+        flex-direction: column;
+        padding: 0;
+        gap: 2rem;
+    }
+    
+    .gallery { width: 100%; }
+    .main-image-container img { border-radius: 0; }
+    .thumbnails { display: none; } /* Hide thumbs on mobile */
+    
+    .content { padding: 1.5rem; }
+    
+    .actions {
+        flex-direction: column;
+    }
+    
+    .counter { width: 100%; }
+}

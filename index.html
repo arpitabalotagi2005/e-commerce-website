@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SNEAKER COMPANY | Fall Limited Edition</title>
+    <!-- Link to our CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for professional look -->
+    <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">SNEAKERS</div>
+            <div class="nav-links">
+                <a href="#">Collections</a>
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">About</a>
+            </div>
+            <div class="nav-icons">
+                <!-- Cart Icon Container -->
+                <div class="cart-container">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+                <img src="https://via.placeholder.com/50" alt="Avatar" class="avatar">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Product Section -->
+    <main class="product-container">
+        
+        <!-- Left Column: Image Gallery -->
+        <section class="gallery">
+            <div class="main-image-container">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Product Image" id="main-image">
+            </div>
+            <div class="thumbnails">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="thumb active" onclick="changeImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="thumb" onclick="changeImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="thumb" onclick="changeImage(this.src)">
+                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="thumb" onclick="changeImage(this.src)">
+            </div>
+        </section>
+
+        <!-- Right Column: Product Details -->
+        <section class="content">
+            <h4 class="company-name">SNEAKER COMPANY</h4>
+            <h1 class="product-title">Fall Limited Edition Sneakers</h1>
+            <p class="product-description">
+                These low-profile sneakers are your perfect casual wear companion. Featuring a durable rubber outer sole, they’ll withstand everything the weather can offer.
+            </p>
+
+            <div class="price-box">
+                <div class="current-price">
+                    <span class="price" id="price">$125.00</span>
+                    <span class="discount">50%</span>
+                </div>
+                <span class="original-price">$250.00</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <div class="counter">
+                    <button class="btn-minus" onclick="handleQuantity('minus')">-</button>
+                    <span id="qty">1</span>
+                    <button class="btn-plus" onclick="handleQuantity('plus')">+</button>
+                </div>
+                <button class="add-to-cart" onclick="addToCart()">
+                    <span>🛒</span> Add to cart
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification (Hidden by default) -->
+    <div id="toast">Item added to cart!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
